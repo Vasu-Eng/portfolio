@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vasudev Kesharwani — Embedded &amp; Control Engineer</title>
+<meta name="description" content="Vasudev Kesharwani — Embedded &amp; Control Engineer. Linux kernel drivers, real-time systems (FreeRTOS/PREEMPT_RT), ARM64 BSP bring-up, and industrial AMR/AGV control. AIR 5 nationally at IIT Bombay e-Yantra Robotics Competition.">
+<meta property="og:title" content="Vasudev Kesharwani — Embedded &amp; Control Engineer">
+<meta property="og:description" content="Linux kernel, real-time systems, and hardware bring-up. Building toward embedded systems and platform engineering.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%230F1219'/%3E%3Crect x='4' y='4' width='92' height='92' rx='14' fill='none' stroke='%23FFB020' stroke-width='3'/%3E%3Ctext x='50' y='66' font-size='42' font-family='monospace' font-weight='700' fill='%23FFB020' text-anchor='middle'%3EVK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Vasudev Kesharwani",
+  "jobTitle": "Embedded & Control Engineer",
+  "email": "mailto:kesharwanivasudev@gmail.com",
+  "telephone": "+91-7987182311",
+  "url": "https://github.com/Vasu-Eng",
+  "sameAs": [
+    "https://github.com/Vasu-Eng",
+    "https://www.linkedin.com/in/vasudev-kesharwani-466503201/",
+    "https://www.instagram.com/techyprojects/",
+    "https://www.instructables.com/CHIKU-the-Versatile-Three-Wheeled-Bot/"
+  ],
+  "alumniOf": "Shri G. S. Institute of Technology and Science, Indore",
+  "knowsAbout": ["Embedded Linux", "Linux Kernel Development", "FreeRTOS", "Real-Time Systems", "ARM64", "STM32", "Robot Operating System", "Industrial Automation", "Device Drivers"]
+}
+</script>
+<style>
+  :root{
+    --bg:#0F1219;
+    --panel:#171d27;
+    --panel-2:#1c2330;
+    --border:#2a3141;
+    --border-soft:#212736;
+    --text:#ECE9E2;
+    --text-dim:#8d96a8;
+    --text-faint:#5b6377;
+    --amber:#ffb020;
+    --amber-soft:rgba(255,176,32,0.13);
+    --cyan:#57d9c6;
+    --cyan-soft:rgba(87,217,198,0.13);
+    --green:#7fe787;
+    --font-mono:'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --font-sans:'Inter', system-ui, -apple-system, sans-serif;
+    --container:1120px;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:
+      radial-gradient(circle at 1px 1px, rgba(255,255,255,0.055) 1px, transparent 0) 0 0/24px 24px,
+      var(--bg);
+    color:var(--text);
+    font-family:var(--font-sans);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  img,svg{display:block; max-width:100%;}
+  a{color:inherit; text-decoration:none;}
+  ul{list-style:none;}
+  section{scroll-margin-top:84px;}
+
+  .wrap{max-width:var(--container); margin-inline:auto; padding-inline:clamp(20px,5vw,40px);}
+  .eyebrow{
+    font-family:var(--font-mono); font-size:0.8rem; color:var(--amber);
+    letter-spacing:0.02em; margin-bottom:14px; display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{content:""; width:16px; height:1px; background:var(--amber); display:inline-block;}
+  .section-head{margin-bottom:44px; max-width:640px;}
+  .section-head h2{font-family:var(--font-mono); font-weight:700; font-size:clamp(1.6rem,3vw,2.3rem); letter-spacing:-0.01em;}
+  .section-head p{color:var(--text-dim); margin-top:12px; font-size:1rem;}
+  section{padding-block:96px;}
+  section + section{border-top:1px solid var(--border-soft);}
+
+  :focus-visible{outline:2px solid var(--amber); outline-offset:3px; border-radius:3px;}
+
+  /* ---------- NAV ---------- */
+  header.site-nav{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    background:rgba(15,18,25,0.78); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border-soft);
+  }
+  .nav-inner{
+    max-width:var(--container); margin-inline:auto; padding-inline:clamp(20px,5vw,40px);
+    height:64px; display:flex; align-items:center; justify-content:space-between;
+  }
+  .brand{display:flex; align-items:center; gap:10px; font-family:var(--font-mono); font-weight:600; font-size:0.95rem;}
+  .brand-mark{
+    width:30px; height:30px; border:1.5px solid var(--amber); border-radius:7px;
+    display:flex; align-items:center; justify-content:center; font-size:0.72rem; color:var(--amber);
+    position:relative;
+  }
+  .brand-mark::after{content:""; position:absolute; top:-1.5px; left:8px; width:6px; height:1.5px; background:var(--bg);}
+  .brand-name{color:var(--text);}
+  .brand-role{color:var(--text-faint); font-weight:400; display:none;}
+  @media(min-width:640px){.brand-role{display:inline;}}
+
+  nav.nav-links{display:flex; align-items:center; gap:2px;}
+  nav.nav-links a{
+    font-family:var(--font-mono); font-size:0.82rem; color:var(--text-dim);
+    padding:8px 14px; border-radius:6px; transition:color .15s ease, background .15s ease;
+  }
+  nav.nav-links a:hover{color:var(--text); background:var(--panel);}
+  .nav-cta{
+    font-family:var(--font-mono); font-size:0.8rem; color:var(--bg) !important; background:var(--amber);
+    padding:8px 16px !important; border-radius:6px; font-weight:600; margin-left:8px;
+  }
+  .nav-cta:hover{background:#ffc453 !important; color:var(--bg) !important;}
+  .nav-toggle{display:none; background:none; border:1px solid var(--border); border-radius:6px; width:40px; height:40px; color:var(--text); font-size:1.1rem;}
+  @media(max-width:860px){
+    .nav-links{
+      position:fixed; top:64px; left:0; right:0; background:var(--panel);
+      flex-direction:column; align-items:stretch; padding:10px; gap:2px;
+      border-bottom:1px solid var(--border-soft);
+      transform:translateY(-8px); opacity:0; pointer-events:none; transition:opacity .18s ease, transform .18s ease;
+    }
+    .nav-links.is-open{transform:translateY(0); opacity:1; pointer-events:auto;}
+    .nav-links a{padding:12px 14px;}
+    .nav-cta{margin-left:0; text-align:center;}
+    .nav-toggle{display:block;}
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{padding-top:150px; padding-bottom:90px; border-top:none;}
+  .hero h1{
+    font-family:var(--font-mono); font-weight:700; letter-spacing:-0.015em;
+    font-size:clamp(2.1rem, 6vw, 4rem); line-height:1.04; margin-bottom:22px;
+  }
+  .hero h1 .cursor-dot{color:var(--amber);}
+  .hero-lede{max-width:600px; color:var(--text-dim); font-size:clamp(1rem,1.6vw,1.15rem); margin-bottom:28px;}
+  .badge-row{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:34px;}
+  .pill{
+    font-family:var(--font-mono); font-size:0.76rem; color:var(--text-dim);
+    border:1px solid var(--border); padding:6px 12px; border-radius:100px; background:var(--panel);
+  }
+  .cta-row{display:flex; flex-wrap:wrap; gap:14px; margin-bottom:64px;}
+  .btn{
+    font-family:var(--font-mono); font-size:0.88rem; font-weight:600; padding:12px 22px;
+    border-radius:7px; display:inline-flex; align-items:center; gap:8px; transition:transform .15s ease, background .15s ease, border-color .15s ease;
+  }
+  .btn-primary{background:var(--amber); color:#1b1204;}
+  .btn-primary:hover{transform:translateY(-2px); background:#ffc453;}
+  .btn-ghost{border:1px solid var(--border); color:var(--text);}
+  .btn-ghost:hover{transform:translateY(-2px); border-color:var(--amber); color:var(--amber);}
+
+  /* terminal panel */
+  .terminal{
+    background:var(--panel); border:1px solid var(--border); border-radius:12px; overflow:hidden;
+    box-shadow:0 30px 60px -30px rgba(0,0,0,0.6);
+  }
+  .terminal-head{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:12px 18px; border-bottom:1px solid var(--border-soft); background:var(--panel-2);
+  }
+  .terminal-tab{font-family:var(--font-mono); font-size:0.78rem; color:var(--text-faint);}
+  .terminal-status{display:flex; align-items:center; gap:7px; font-family:var(--font-mono); font-size:0.72rem; color:var(--amber);}
+  .terminal-status .dot{width:7px; height:7px; border-radius:50%; background:var(--amber); box-shadow:0 0 8px var(--amber); animation:pulse 1.6s ease-in-out infinite;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.35;}}
+
+  .term-body{padding:26px clamp(18px,3vw,30px); font-family:var(--font-mono); font-size:clamp(0.82rem,1.6vw,0.95rem);}
+  .term-line{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:6px;}
+  .term-prompt{color:var(--cyan); white-space:nowrap;}
+  .term-cmd{color:var(--text); white-space:pre-wrap;}
+  .term-cmd::after{content:"▌"; color:var(--amber); margin-left:2px; animation:blink 1s step-end infinite;}
+  .term-line--final .term-cmd::after{content:none;}
+  @keyframes blink{50%{opacity:0;}}
+  .term-out{
+    color:var(--text-dim); margin:0 0 22px 0; opacity:0; transform:translateY(6px);
+    transition:opacity .5s ease, transform .5s ease; padding-left:2px;
+  }
+  .term-out.is-visible{opacity:1; transform:none;}
+  .term-out--list div{margin-bottom:3px;}
+  .term-out--list span{color:var(--cyan);}
+  .term-out--status{color:var(--green);}
+  .term-cursor{color:var(--amber); animation:blink 1s step-end infinite;}
+
+  .waveform-wrap{
+    border-top:1px solid var(--border-soft); background:#12161f; padding:16px clamp(18px,3vw,30px) 18px;
+    opacity:0; transition:opacity .6s ease;
+  }
+  .waveform-wrap.is-visible{opacity:1;}
+  .waveform-label{font-family:var(--font-mono); font-size:0.68rem; color:var(--text-faint); letter-spacing:0.04em; margin-bottom:8px; display:flex; justify-content:space-between;}
+  .waveform-track{overflow:hidden; width:100%; height:58px; position:relative;}
+  .waveform-track svg{width:200%; height:100%; animation:scrollWave 9s linear infinite;}
+  @keyframes scrollWave{from{transform:translateX(0);} to{transform:translateX(-50%);}}
+
+  .scroll-cue{display:flex; align-items:center; gap:10px; margin-top:56px; color:var(--text-faint); font-family:var(--font-mono); font-size:0.72rem;}
+  .scroll-cue .line{width:1px; height:34px; background:linear-gradient(var(--amber), transparent); position:relative; overflow:hidden;}
+  .scroll-cue .line::after{content:""; position:absolute; left:-1.5px; top:-10px; width:4px; height:4px; border-radius:50%; background:var(--amber); animation:dropline 2.2s ease-in-out infinite;}
+  @keyframes dropline{0%{top:-10px;}70%{top:30px;}100%{top:30px; opacity:0;}}
+
+  /* ---------- TICKER ---------- */
+  .ticker-section{padding-block:0; border-top:1px solid var(--border-soft); border-bottom:1px solid var(--border-soft);}
+  .ticker{overflow:hidden; padding-block:16px; -webkit-mask-image:linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image:linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);}
+  .ticker-track{display:flex; gap:0; width:max-content; animation:tickerScroll 32s linear infinite;}
+  .ticker-track span{
+    font-family:var(--font-mono); font-size:0.82rem; color:var(--text-faint);
+    padding-inline:22px; display:flex; align-items:center; gap:22px; white-space:nowrap;
+  }
+  .ticker-track span::after{content:"◆"; color:var(--border); font-size:0.6rem;}
+  @keyframes tickerScroll{from{transform:translateX(0);} to{transform:translateX(-50%);}}
+  .ticker:hover .ticker-track{animation-play-state:paused;}
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{display:grid; grid-template-columns:1.15fr 1fr; gap:56px; align-items:start;}
+  @media(max-width:820px){.about-grid{grid-template-columns:1fr; gap:36px;}}
+  .about-text p{color:var(--text-dim); font-size:1.02rem; margin-bottom:16px; max-width:56ch;}
+  .about-text strong{color:var(--text); font-weight:600;}
+  .spec-table{border:1px solid var(--border); border-radius:10px; overflow:hidden; background:var(--panel);}
+  .spec-row{
+    display:grid; grid-template-columns:130px 1fr; gap:14px; padding:16px 18px;
+    border-bottom:1px solid var(--border-soft); font-size:0.88rem;
+  }
+  .spec-row:last-child{border-bottom:none;}
+  .spec-label{font-family:var(--font-mono); color:var(--amber); font-size:0.72rem; letter-spacing:0.03em; padding-top:2px;}
+  .spec-value{color:var(--text-dim);}
+  .spec-table-head{
+    font-family:var(--font-mono); font-size:0.7rem; color:var(--text-faint); letter-spacing:0.05em;
+    padding:12px 18px; border-bottom:1px solid var(--border-soft); background:var(--panel-2);
+  }
+
+  /* ---------- EXPERIENCE ---------- */
+  .timeline{position:relative; padding-left:28px;}
+  .timeline::before{content:""; position:absolute; left:5px; top:6px; bottom:6px; width:1px; background:var(--border);}
+  .tl-item{position:relative; padding-bottom:52px;}
+  .tl-item:last-child{padding-bottom:0;}
+  .tl-item::before{
+    content:""; position:absolute; left:-28px; top:6px; width:11px; height:11px; border-radius:50%;
+    background:var(--bg); border:2px solid var(--amber); box-shadow:0 0 0 4px var(--bg);
+  }
+  .tl-head{display:flex; flex-wrap:wrap; align-items:baseline; gap:10px 16px; margin-bottom:4px;}
+  .tl-role{font-family:var(--font-mono); font-weight:700; font-size:1.08rem; color:var(--text);}
+  .tl-date{font-family:var(--font-mono); font-size:0.76rem; color:var(--amber); background:var(--amber-soft); padding:3px 10px; border-radius:100px;}
+  .tl-org{color:var(--text-dim); font-size:0.92rem; margin-bottom:14px;}
+  .tl-bullets li{position:relative; padding-left:20px; color:var(--text-dim); font-size:0.95rem; margin-bottom:10px; max-width:74ch;}
+  .tl-bullets li::before{content:"›"; position:absolute; left:0; color:var(--cyan); font-family:var(--font-mono);}
+
+  /* ---------- PROJECTS ---------- */
+  .project-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px;}
+  @media(max-width:960px){.project-grid{grid-template-columns:1fr;}}
+  .project-card{
+    border:1px solid var(--border); border-radius:12px; background:var(--panel);
+    padding:24px; display:flex; flex-direction:column; transition:border-color .2s ease, transform .2s ease;
+  }
+  .project-card:hover{border-color:var(--cyan); transform:translateY(-4px);}
+  .proj-top{display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;}
+  .proj-module{font-family:var(--font-mono); font-size:0.68rem; color:var(--cyan); background:var(--cyan-soft); padding:4px 9px; border-radius:5px; letter-spacing:0.04em;}
+  .proj-date{font-family:var(--font-mono); font-size:0.68rem; color:var(--text-faint);}
+  .project-card h3{font-family:var(--font-mono); font-size:1.02rem; line-height:1.35; margin-bottom:12px;}
+  .proj-tags{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:16px;}
+  .proj-tags span{font-family:var(--font-mono); font-size:0.68rem; color:var(--text-faint); border:1px solid var(--border-soft); padding:3px 8px; border-radius:4px;}
+  .project-card ul{margin-bottom:18px; flex-grow:1;}
+  .project-card ul li{position:relative; padding-left:16px; font-size:0.86rem; color:var(--text-dim); margin-bottom:9px;}
+  .project-card ul li::before{content:"–"; position:absolute; left:0; color:var(--text-faint);}
+  .proj-link{font-family:var(--font-mono); font-size:0.82rem; color:var(--amber); display:inline-flex; align-items:center; gap:6px; margin-top:auto;}
+  .proj-link:hover{gap:9px;}
+
+  /* ---------- SKILLS ---------- */
+  .level-groups{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-bottom:36px;}
+  @media(max-width:760px){.level-groups{grid-template-columns:1fr;}}
+  .level-card{border:1px solid var(--border); border-radius:10px; padding:20px; background:var(--panel);}
+  .level-card h4{font-family:var(--font-mono); font-size:0.78rem; color:var(--text-faint); letter-spacing:0.04em; margin-bottom:14px; display:flex; justify-content:space-between; align-items:center;}
+  .level-item{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:11px;}
+  .level-item:last-child{margin-bottom:0;}
+  .level-item span.name{font-size:0.85rem; color:var(--text);}
+  .segs{display:flex; gap:3px; flex-shrink:0;}
+  .segs i{width:6px; height:14px; border-radius:1px; background:var(--border); display:block;}
+  .segs i.on{background:var(--amber); box-shadow:0 0 6px rgba(255,176,32,0.5);}
+  .level-card.proficient .segs i.on{background:var(--cyan); box-shadow:0 0 6px rgba(87,217,198,0.5);}
+  .level-card.learning .segs i.on{background:var(--text-faint); box-shadow:none;}
+
+  .register-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px;}
+  @media(max-width:900px){.register-grid{grid-template-columns:repeat(2,1fr);}}
+  @media(max-width:600px){.register-grid{grid-template-columns:1fr;}}
+  .register-card{border:1px solid var(--border-soft); border-radius:10px; padding:18px; background:var(--panel-2);}
+  .register-card h5{font-family:var(--font-mono); font-size:0.72rem; color:var(--cyan); letter-spacing:0.03em; margin-bottom:12px; text-transform:uppercase;}
+  .register-card .tagset{display:flex; flex-wrap:wrap; gap:6px;}
+  .register-card .tagset span{font-family:var(--font-mono); font-size:0.72rem; color:var(--text-dim); border:1px solid var(--border-soft); padding:4px 8px; border-radius:4px; background:var(--bg);}
+
+  /* ---------- EDUCATION ---------- */
+  .edu-grid{display:grid; grid-template-columns:1.3fr 1fr; gap:32px; align-items:center;}
+  @media(max-width:760px){.edu-grid{grid-template-columns:1fr;}}
+  .edu-card{border:1px solid var(--border); border-radius:12px; padding:26px; background:var(--panel);}
+  .edu-card h3{font-family:var(--font-mono); font-size:1.05rem; margin-bottom:6px;}
+  .edu-card .edu-school{color:var(--text-dim); font-size:0.92rem; margin-bottom:10px;}
+  .edu-card .edu-date{font-family:var(--font-mono); font-size:0.76rem; color:var(--amber);}
+  .badge-hex-wrap{display:flex; flex-direction:column; align-items:center; text-align:center; gap:14px;}
+  .badge-hex{
+    width:132px; height:132px; background:linear-gradient(160deg,var(--amber-soft),transparent), var(--panel);
+    border:1.5px solid var(--amber); clip-path:polygon(50% 0%,95% 25%,95% 75%,50% 100%,5% 75%,5% 25%);
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
+  }
+  .badge-hex .rank{font-family:var(--font-mono); font-weight:700; color:var(--amber); font-size:1.5rem;}
+  .badge-hex .rank-sub{font-family:var(--font-mono); font-size:0.6rem; color:var(--text-dim); letter-spacing:0.05em;}
+  .badge-caption{color:var(--text-dim); font-size:0.85rem; max-width:220px;}
+  .badge-caption strong{color:var(--text); font-weight:600;}
+
+  /* ---------- CONTACT ---------- */
+  .contact-intro{max-width:600px; color:var(--text-dim); margin-bottom:34px; font-size:1rem;}
+  .contact-intro strong{color:var(--text);}
+  .cmd-block{border:1px solid var(--border); border-radius:12px; background:var(--panel); overflow:hidden;}
+  .cmd-block-head{padding:12px 18px; border-bottom:1px solid var(--border-soft); font-family:var(--font-mono); font-size:0.78rem; color:var(--text-faint); background:var(--panel-2);}
+  .cmd-row{
+    display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap;
+    padding:16px 18px; border-bottom:1px solid var(--border-soft); font-family:var(--font-mono); font-size:0.88rem;
+    transition:background .15s ease;
+  }
+  .cmd-row:last-child{border-bottom:none;}
+  .cmd-row:hover{background:var(--panel-2);}
+  .cmd-left{display:flex; gap:12px; align-items:baseline; color:var(--text);}
+  .cmd-flag{color:var(--cyan);}
+  .cmd-right{color:var(--text-dim); display:flex; align-items:center; gap:8px;}
+  .cmd-row:hover .cmd-right{color:var(--amber);}
+  .cmd-arrow{transition:transform .15s ease;}
+  .cmd-row:hover .cmd-arrow{transform:translateX(3px);}
+
+  /* ---------- FOOTER ---------- */
+  footer{padding-block:34px; border-top:1px solid var(--border-soft);}
+  .footer-inner{
+    max-width:var(--container); margin-inline:auto; padding-inline:clamp(20px,5vw,40px);
+    display:flex; flex-wrap:wrap; gap:10px; justify-content:space-between; align-items:center;
+    font-family:var(--font-mono); font-size:0.75rem; color:var(--text-faint);
+  }
+
+  /* reveal on scroll */
+  .reveal{opacity:0; transform:translateY(22px); transition:opacity .6s ease, transform .6s ease;}
+  .reveal.is-inview{opacity:1; transform:none;}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important;}
+    .reveal{opacity:1 !important; transform:none !important;}
+    .waveform-track svg{animation:none !important;}
+    .ticker-track{animation:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-nav">
+  <div class="nav-inner">
+    <a href="#hero" class="brand">
+      <span class="brand-mark">VK</span>
+      <span class="brand-name">Vasudev Kesharwani</span>
+      <span class="brand-role">&nbsp;— embedded systems</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">≡</button>
+    <nav class="nav-links" id="navMenu">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+      <a href="Vasudev_Kesharwani_Resume.pdf" class="nav-cta" target="_blank" rel="noopener">Résumé ↓</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- ================= HERO ================= -->
+  <section class="hero wrap" id="hero">
+    <p class="eyebrow">// embedded &amp; control engineer</p>
+    <h1>VASUDEV KESHARWANI<span class="cursor-dot">.</span></h1>
+    <p class="hero-lede">I build the layer where code meets hardware — Linux kernel drivers, real-time control loops, and boards brought up from a bare schematic to a booting system.</p>
+    <div class="badge-row">
+      <span class="pill">Embedded C</span>
+      <span class="pill">Linux Kernel</span>
+      <span class="pill">FreeRTOS</span>
+      <span class="pill">ARM64 Bring-Up</span>
+      <span class="pill">ROS1 / ROS2</span>
+    </div>
+    <div class="cta-row">
+      <a href="#projects" class="btn btn-primary">View Projects →</a>
+      <a href="Vasudev_Kesharwani_Resume.pdf" target="_blank" rel="noopener" class="btn btn-ghost">Download Résumé ↓</a>
+    </div>
+
+    <div class="terminal">
+      <div class="terminal-head">
+        <span class="terminal-tab">bash — guest@embedded-linux: ~</span>
+        <span class="terminal-status"><span class="dot"></span>LIVE</span>
+      </div>
+      <div class="term-body" id="termBody">
+        <div class="term-line">
+          <span class="term-prompt">guest@embedded-linux:~$</span>
+          <span class="term-cmd" data-cmd="whoami"></span>
+        </div>
+        <p class="term-out">vasudev kesharwani — embedded &amp; control engineer, 2+ yrs</p>
+
+        <div class="term-line">
+          <span class="term-prompt">guest@embedded-linux:~$</span>
+          <span class="term-cmd" data-cmd="cat focus.log"></span>
+        </div>
+        <div class="term-out term-out--list">
+          <div><span>&gt;</span> embedded linux — kernel, drivers, BSP bring-up</div>
+          <div><span>&gt;</span> real-time control — FreeRTOS, STM32, PREEMPT_RT</div>
+          <div><span>&gt;</span> industrial automation — AMR / AGV control systems</div>
+          <div><span>&gt;</span> robotics — ROS1 / ROS2 integration</div>
+        </div>
+
+        <div class="term-line">
+          <span class="term-prompt">guest@embedded-linux:~$</span>
+          <span class="term-cmd" data-cmd="./status --check"></span>
+        </div>
+        <p class="term-out term-out--status">[ SYSTEM READY ]  AIR 5 / 3,000+ teams — e-Yantra Robotics Competition, IIT Bombay (2022–23)</p>
+
+        <div class="term-line term-line--final">
+          <span class="term-prompt">guest@embedded-linux:~$</span>
+          <span class="term-cursor">▌</span>
+        </div>
+      </div>
+
+      <div class="waveform-wrap" id="waveformStrip">
+        <div class="waveform-label"><span>SIGNAL MONITOR</span><span>CH1: CAN_H · CH2: CAN_L</span></div>
+        <div class="waveform-track">
+          <svg viewBox="0 0 800 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <polyline points="0,18 40,18 40,8 100,8 100,18 150,18 150,8 220,8 220,28 260,28 260,8 320,8 320,18 400,18 400,8 460,8 460,18 400,18 400,8 460,8 460,18 520,18 520,28 560,28 560,8 620,8 620,18 690,18 690,8 750,8 750,18 800,18 840,18 840,8 900,8 900,18 950,18 950,8 1020,8 1020,18 1070,18 1070,8 1140,8 1140,28 1180,28 1180,8 1240,8 1240,18 1320,18 1320,8 1380,8 1380,18 1400,18" fill="none" stroke="var(--amber)" stroke-width="2" stroke-linejoin="round"/>
+            <polyline points="0,46 60,46 60,38 120,38 120,46 200,46 200,38 240,38 240,50 300,50 300,38 380,38 380,46 420,46 420,38 480,38 480,46 560,46 560,38 600,38 600,50 660,50 660,38 740,38 740,46 800,46 860,46 860,38 920,38 920,46 1000,46 1000,38 1040,38 1040,46 1120,46 1120,38 1180,38 1180,50 1240,50 1240,38 1300,38 1300,46 1400,46" fill="none" stroke="var(--cyan)" stroke-width="2" stroke-linejoin="round" opacity="0.75"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-cue"><span class="line"></span> SCROLL</div>
+  </section>
+
+  <!-- ================= TICKER ================= -->
+  <section class="ticker-section">
+    <div class="ticker">
+      <div class="ticker-track">
+        <span>UART</span><span>SPI</span><span>I2C</span><span>CAN</span><span>DMA</span><span>PREEMPT_RT</span><span>Device Tree</span><span>sysfs</span><span>ioctl</span><span>regmap</span><span>pinctrl</span><span>U-Boot</span><span>BusyBox</span><span>NVIC</span><span>JTAG / SWD</span>
+        <span>UART</span><span>SPI</span><span>I2C</span><span>CAN</span><span>DMA</span><span>PREEMPT_RT</span><span>Device Tree</span><span>sysfs</span><span>ioctl</span><span>regmap</span><span>pinctrl</span><span>U-Boot</span><span>BusyBox</span><span>NVIC</span><span>JTAG / SWD</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ABOUT ================= -->
+  <section class="wrap" id="about">
+    <div class="section-head reveal">
+      <p class="eyebrow">// overview</p>
+      <h2>Device Overview</h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>Vasudev works at the layer where firmware meets the physical world — kernel drivers, real-time control loops, and the boot chain that brings a board to life for the first time.</p>
+        <p><strong>Two years driving PLC-based control systems</strong> for autonomous mobile robots in production at Addverb Technologies, paired with a growing body of from-scratch embedded Linux work: a custom <strong>ARM64 BSP for Raspberry Pi 5</strong>, an <strong>I2C character driver</strong> built against the Linux I2C subsystem, and a heterogeneous <strong>FreeRTOS + Embedded Linux</strong> control platform bridging deterministic and general-purpose compute in real time.</p>
+        <p>Nationally ranked <strong>AIR 5 of 3,000+ teams</strong> at IIT Bombay's e-Yantra Robotics Competition (2022–23) — a track record built on hands-on hardware bring-up, not just simulation.</p>
+      </div>
+      <div class="spec-table reveal">
+        <div class="spec-table-head">ABOUT.CFG</div>
+        <div class="spec-row"><span class="spec-label">EXPERIENCE</span><span class="spec-value">2+ yrs industrial control · embedded Linux since 2023</span></div>
+        <div class="spec-row"><span class="spec-label">CORE FOCUS</span><span class="spec-value">Linux kernel, RTOS, hardware bring-up</span></div>
+        <div class="spec-row"><span class="spec-label">PLATFORMS</span><span class="spec-value">ARM Cortex-A/M, STM32, Raspberry Pi 5</span></div>
+        <div class="spec-row"><span class="spec-label">RECOGNITION</span><span class="spec-value">AIR 5 / 3,000+ teams — e-Yantra, IIT Bombay</span></div>
+        <div class="spec-row"><span class="spec-label">EDUCATION</span><span class="spec-value">B.Tech, Electronics &amp; Telecommunication</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= EXPERIENCE ================= -->
+  <section class="wrap" id="experience">
+    <div class="section-head reveal">
+      <p class="eyebrow">// experience</p>
+      <h2>Build Log</h2>
+      <p>A chronological record — production control systems, then the lab work that led here.</p>
+    </div>
+    <div class="timeline">
+      <div class="tl-item reveal">
+        <div class="tl-head">
+          <span class="tl-role">Embedded &amp; Control Engineer</span>
+          <span class="tl-date">Aug 2024 – Jul 2026</span>
+        </div>
+        <p class="tl-org">Addverb Technologies Ltd. — Dept. of Research &amp; Development, Noida (U.P.)</p>
+        <ul class="tl-bullets">
+          <li>Built PLC-based control software for Autonomous Mobile Robots (AMRs) in Siemens TIA Portal — machine logic, motion sequencing, safety interlocks, and diagnostics — through controller commissioning, validation, and production deployment.</li>
+          <li>Brought up and debugged embedded hardware — sensors, motor controllers, safety devices, I/O modules, CAN interfaces — designed electrical systems in EPLAN, configured PLCs with SIMATIC Automation Tool, and managed releases through Teamcenter PLM.</li>
+        </ul>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-head">
+          <span class="tl-role">Embedded Linux Intern</span>
+          <span class="tl-date">May 2023 – Jul 2023</span>
+        </div>
+        <p class="tl-org">IIT Bombay — ERTS Lab, Dept. of Computer Science, Mumbai</p>
+        <ul class="tl-bullets">
+          <li>Built ROS1/ROS2 wrapper interfaces linking embedded controllers to ROS modules on a collaborative air–ground robotics platform, reaching 20 ms end-to-end latency measured via rostopic delay and timestamp logging.</li>
+          <li>Validated embedded-to-ROS data pipelines under tight latency constraints, with findings that shaped architecture decisions in the lab's ongoing collaborative robotics research.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PROJECTS ================= -->
+  <section class="wrap" id="projects">
+    <div class="section-head reveal">
+      <p class="eyebrow">// projects</p>
+      <h2>Selected Builds</h2>
+      <p>From-scratch embedded Linux work — no Yocto, no Buildroot, boot chain built by hand.</p>
+    </div>
+    <div class="project-grid">
+
+      <div class="project-card reveal">
+        <div class="proj-top"><span class="proj-module">BSP-01</span><span class="proj-date">May 2026 – Present</span></div>
+        <h3>Custom Real-Time Embedded Linux BSP for Raspberry Pi 5</h3>
+        <div class="proj-tags"><span>Linux Kernel</span><span>PREEMPT_RT</span><span>BusyBox</span><span>Device Tree</span><span>ARM64</span></div>
+        <ul>
+          <li>Built a custom ARM64 real-time BSP from first principles — kernel, BusyBox rootfs, boot firmware, userspace — bringing up UART, SPI, I2C, GPIO, LCD, and camera peripherals from scratch.</li>
+          <li>Tuned the platform for deterministic execution with PREEMPT_RT, validating scheduling and interrupt latency via kernel logs, sysfs, tracing, and hardware benchmarking.</li>
+        </ul>
+        <a class="proj-link" href="https://github.com/Vasu-Eng/rpi5-custom-embedded-linux-platform" target="_blank" rel="noopener">View on GitHub <span class="proj-arrow">→</span></a>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="proj-top"><span class="proj-module">DRV-02</span><span class="proj-date">May 2026 – Present</span></div>
+        <h3>Linux Kernel I2C Character Driver</h3>
+        <div class="proj-tags"><span>Kernel C</span><span>I2C</span><span>ioctl</span><span>sysfs</span><span>Device Tree</span></div>
+        <ul>
+          <li>Developed an I2C character device driver with file operations, ioctl interfaces, sysfs attributes, and Device Tree integration to expose hardware peripherals to userspace.</li>
+          <li>Implemented register communication over the Linux I2C subsystem and regmap framework, configured pinctrl/Device Tree, and validated with oscilloscope-assisted debugging across repeated boot cycles.</li>
+        </ul>
+        <a class="proj-link" href="https://github.com/Vasu-Eng/linux-kernel-customisation" target="_blank" rel="noopener">View on GitHub <span class="proj-arrow">→</span></a>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="proj-top"><span class="proj-module">RTP-03</span><span class="proj-date">Jan 2026 – Present</span></div>
+        <h3>Embedded Linux Real-Time Control Platform</h3>
+        <div class="proj-tags"><span>STM32</span><span>FreeRTOS</span><span>CAN/SPI/UART</span><span>ROS1</span><span>DMA</span></div>
+        <ul>
+          <li>Designed a heterogeneous platform pairing a custom Embedded Linux host with an STM32 FreeRTOS controller, splitting deterministic control from Linux workloads over low-latency UART/SPI/CAN with ROS integration.</li>
+          <li>Tuned latency and cross-domain synchronization through interrupt priority tuning, SEGGER SystemView analysis, and oscilloscope-assisted validation for reliable, deterministic control.</li>
+        </ul>
+        <a class="proj-link" href="https://github.com/Vasu-Eng/Embedded%20Linux%20Real-Time%20Control%20Platform" target="_blank" rel="noopener">View on GitHub <span class="proj-arrow">→</span></a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= SKILLS ================= -->
+  <section class="wrap" id="skills">
+    <div class="section-head reveal">
+      <p class="eyebrow">// skills</p>
+      <h2>Register Map</h2>
+      <p>Proficiency levels, then the fields underneath each one.</p>
+    </div>
+
+    <div class="level-groups">
+      <div class="level-card expert reveal">
+        <h4>EXPERT <span>0x03</span></h4>
+        <div class="level-item"><span class="name">Embedded C</span><span class="segs"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
+        <div class="level-item"><span class="name">Linux Kernel C</span><span class="segs"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
+        <div class="level-item"><span class="name">FreeRTOS</span><span class="segs"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
+        <div class="level-item"><span class="name">CAN/UART/SPI/I2C/DMA</span><span class="segs"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
+      </div>
+      <div class="level-card proficient reveal">
+        <h4>PROFICIENT <span>0x02</span></h4>
+        <div class="level-item"><span class="name">Buildroot / U-Boot</span><span class="segs"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
+        <div class="level-item"><span class="name">ROS1 / ROS2</span><span class="segs"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
+        <div class="level-item"><span class="name">C++ / Python / Shell</span><span class="segs"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
+        <div class="level-item"><span class="name">Git / CMake / Makefile</span><span class="segs"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
+      </div>
+      <div class="level-card learning reveal">
+        <h4>LEARNING <span>0x01</span></h4>
+        <div class="level-item"><span class="name">Yocto Project</span><span class="segs"><i class="on"></i><i></i><i></i><i></i></span></div>
+      </div>
+    </div>
+
+    <div class="register-grid">
+      <div class="register-card reveal">
+        <h5>Embedded Linux</h5>
+        <div class="tagset"><span>Linux 5.15 LTS</span><span>char / platform drivers</span><span>ioctl · mmap · sysfs</span><span>DTS / DTC</span><span>regmap</span><span>pinctrl</span><span>kobject</span><span>systemd</span><span>POSIX IPC</span></div>
+      </div>
+      <div class="register-card reveal">
+        <h5>RTOS &amp; Bare-Metal</h5>
+        <div class="tagset"><span>FreeRTOS</span><span>STM32 Cortex-M4/M7</span><span>DMA</span><span>NVIC</span><span>ISR–task sync</span><span>Watchdog</span></div>
+      </div>
+      <div class="register-card reveal">
+        <h5>Platforms &amp; SoCs</h5>
+        <div class="tagset"><span>STM32F4 / F7</span><span>Raspberry Pi 4 (BCM2711)</span><span>Raspberry Pi 5</span><span>ARM Cortex-A</span></div>
+      </div>
+      <div class="register-card reveal">
+        <h5>Debugging &amp; Tools</h5>
+        <div class="tagset"><span>Oscilloscope</span><span>Logic Analyzer</span><span>JTAG / SWD</span><span>SEGGER SystemView</span><span>cross-GDB</span><span>objdump</span><span>strace / dmesg / ftrace</span><span>perf</span></div>
+      </div>
+      <div class="register-card reveal">
+        <h5>Robotics</h5>
+        <div class="tagset"><span>ROS1 / ROS2</span><span>AMR / AGV firmware</span><span>Robotic control systems</span></div>
+      </div>
+      <div class="register-card reveal">
+        <h5>CI / Build</h5>
+        <div class="tagset"><span>Buildroot</span><span>Yocto (in progress)</span><span>U-Boot</span><span>CI/CD</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= EDUCATION ================= -->
+  <section class="wrap" id="education">
+    <div class="section-head reveal">
+      <p class="eyebrow">// education</p>
+      <h2>Education &amp; Recognition</h2>
+    </div>
+    <div class="edu-grid">
+      <div class="edu-card reveal">
+        <h3>B.Tech — Electronics &amp; Telecommunication</h3>
+        <p class="edu-school">Shri G. S. Institute of Technology and Science, Indore</p>
+        <p class="edu-date">Mar 2020 – Apr 2024</p>
+      </div>
+      <div class="badge-hex-wrap reveal">
+        <div class="badge-hex">
+          <span class="rank">AIR 05</span>
+          <span class="rank-sub">/ 3,000+ TEAMS</span>
+        </div>
+        <p class="badge-caption"><strong>e-Yantra Robotics Competition</strong> — IIT Bombay, 2022–23</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section class="wrap" id="contact">
+    <div class="section-head reveal">
+      <p class="eyebrow">// contact</p>
+      <h2>Let's Build Something</h2>
+    </div>
+    <p class="contact-intro reveal">Open to <strong>embedded systems, Linux kernel, and real-time platform engineering</strong> roles — reach out below.</p>
+
+    <div class="cmd-block reveal">
+      <div class="cmd-block-head">guest@embedded-linux:~$ contact --vasudev</div>
+
+      <a class="cmd-row" href="mailto:kesharwanivasudev@gmail.com">
+        <span class="cmd-left"><span class="cmd-flag">--mail</span></span>
+        <span class="cmd-right">kesharwanivasudev@gmail.com <span class="cmd-arrow">→</span></span>
+      </a>
+      <a class="cmd-row" href="tel:+917987182311">
+        <span class="cmd-left"><span class="cmd-flag">--phone</span></span>
+        <span class="cmd-right">+91 7987182311 <span class="cmd-arrow">→</span></span>
+      </a>
+      <a class="cmd-row" href="https://www.linkedin.com/in/vasudev-kesharwani-466503201/" target="_blank" rel="noopener">
+        <span class="cmd-left"><span class="cmd-flag">--linkedin</span></span>
+        <span class="cmd-right">in/vasudev-kesharwani <span class="cmd-arrow">→</span></span>
+      </a>
+      <a class="cmd-row" href="https://github.com/Vasu-Eng" target="_blank" rel="noopener">
+        <span class="cmd-left"><span class="cmd-flag">--github</span></span>
+        <span class="cmd-right">github.com/Vasu-Eng <span class="cmd-arrow">→</span></span>
+      </a>
+      <a class="cmd-row" href="https://www.instagram.com/techyprojects/" target="_blank" rel="noopener">
+        <span class="cmd-left"><span class="cmd-flag">--instagram</span></span>
+        <span class="cmd-right">@techyprojects <span class="cmd-arrow">→</span></span>
+      </a>
+      <a class="cmd-row" href="https://www.instructables.com/CHIKU-the-Versatile-Three-Wheeled-Bot/" target="_blank" rel="noopener">
+        <span class="cmd-left"><span class="cmd-flag">--build-log</span></span>
+        <span class="cmd-right">CHIKU: Three-Wheeled Bot <span class="cmd-arrow">→</span></span>
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <span>© 2026 Vasudev Kesharwani</span>
+    <span>build 2026.08 · designed for embedded systems</span>
+  </div>
+</footer>
+
+<script>
+  // Mobile nav toggle
+  const navToggle = document.getElementById('navToggle');
+  const navMenu = document.getElementById('navMenu');
+  navToggle.addEventListener('click', () => {
+    const open = navMenu.classList.toggle('is-open');
+    navToggle.setAttribute('aria-expanded', open);
+  });
+  navMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navMenu.classList.remove('is-open')));
+
+  // Boot sequence typewriter
+  function sleep(ms){ return new Promise(r => setTimeout(r, ms)); }
+  async function typeText(el, text, speed = 26){
+    for(let i = 0; i <= text.length; i++){
+      el.textContent = text.slice(0, i);
+      await sleep(speed);
+    }
+  }
+  async function bootSequence(){
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const cmds = document.querySelectorAll('#termBody .term-cmd');
+    const outs = document.querySelectorAll('#termBody .term-out');
+    const wave = document.getElementById('waveformStrip');
+    if(reduced){
+      cmds.forEach(c => c.textContent = c.dataset.cmd);
+      outs.forEach(o => o.classList.add('is-visible'));
+      wave.classList.add('is-visible');
+      return;
+    }
+    for(let i = 0; i < cmds.length; i++){
+      await typeText(cmds[i], cmds[i].dataset.cmd);
+      await sleep(180);
+      if(outs[i]){
+        outs[i].classList.add('is-visible');
+        await sleep(420);
+      }
+    }
+    wave.classList.add('is-visible');
+  }
+  window.addEventListener('DOMContentLoaded', bootSequence);
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          entry.target.classList.add('is-inview');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach(el => io.observe(el));
+  } else {
+    revealEls.forEach(el => el.classList.add('is-inview'));
+  }
+</script>
+
+</body>
+</html>
