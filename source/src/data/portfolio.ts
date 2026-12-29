@@ -358,7 +358,7 @@ export const projects: ProjectItem[] = [
     links: [{ label: "Watch Demo", url: "https://www.instagram.com/reel/CrHSE7-g8HZ/" }],
     award: "eYIC 2023–24 Finalist",
     image: img("naviguide-stick.webp"),
-    imagePosition: "center 85%",
+    imagePosition: "center top",
     description:
       "A walking stick that helps visually impaired people navigate, using radar instead of the usual ultrasonic sensor.",
     points: [
